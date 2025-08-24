@@ -61,7 +61,11 @@ export default {
 					'accent-foreground': 'hsl(var(--sidebar-accent-foreground))',
 					border: 'hsl(var(--sidebar-border))',
 					ring: 'hsl(var(--sidebar-ring))'
-				}
+				},
+				'cyber-green': 'hsl(var(--cyber-green))',
+				'cyber-green-dark': 'hsl(var(--cyber-green-dark))',
+				'cyber-blue': 'hsl(var(--cyber-blue))',
+				'neon-glow': 'hsl(var(--neon-glow))'
 			},
 			borderRadius: {
 				lg: 'var(--radius)',
@@ -84,11 +88,49 @@ export default {
 					to: {
 						height: '0'
 					}
+				},
+				'matrix-pulse': {
+					'0%': {
+						opacity: '0.3'
+					},
+					'100%': {
+						opacity: '0.7'
+					}
+				},
+				'pulse-cyber': {
+					'0%, 100%': {
+						boxShadow: '0 0 20px hsl(var(--primary) / 0.3)'
+					},
+					'50%': {
+						boxShadow: '0 0 40px hsl(var(--primary) / 0.6)'
+					}
+				},
+				'cyber-float': {
+					'0%, 100%': {
+						transform: 'translateY(0px)'
+					},
+					'50%': {
+						transform: 'translateY(-10px)'
+					}
+				},
+				'fade-in-up': {
+					'0%': {
+						opacity: '0',
+						transform: 'translateY(20px)'
+					},
+					'100%': {
+						opacity: '1',
+						transform: 'translateY(0)'
+					}
 				}
 			},
 			animation: {
 				'accordion-down': 'accordion-down 0.2s ease-out',
-				'accordion-up': 'accordion-up 0.2s ease-out'
+				'accordion-up': 'accordion-up 0.2s ease-out',
+				'matrix-pulse': 'matrix-pulse 2s ease-in-out infinite alternate',
+				'pulse-cyber': 'pulse-cyber 2s ease-in-out infinite',
+				'cyber-float': 'cyber-float 3s ease-in-out infinite',
+				'fade-in-up': 'fade-in-up 0.6s ease-out'
 			}
 		}
 	},

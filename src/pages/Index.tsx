@@ -1,12 +1,21 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import CyberNavigation from "@/components/CyberNavigation";
+import CyberHero from "@/components/CyberHero";
+import PartnersShowcase from "@/components/PartnersShowcase";
+import AuthorsShowcase from "@/components/AuthorsShowcase";
+import LatestNews from "@/components/LatestNews";
+import CyberFooter from "@/components/CyberFooter";
 
 const Index = () => {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
-      </div>
+    <div className="min-h-screen bg-background">
+      <CyberNavigation />
+      <main>
+        <CyberHero />
+        <LatestNews />
+        <PartnersShowcase />
+        <AuthorsShowcase />
+      </main>
+      <CyberFooter />
     </div>
   );
 };
