@@ -74,8 +74,9 @@
     transform: translateY(-2px);
   }
   
+  /* Neon text effect - simplified */
   .neon-text {
-    text-shadow: 0 0 10px hsl(var(--primary)), 0 0 20px hsl(var(--primary)), 0 0 30px hsl(var(--primary));
+    color: hsl(var(--primary));
   }
   
   .matrix-bg {
@@ -102,14 +103,15 @@
     background: linear-gradient(135deg, hsl(var(--card)), hsl(var(--secondary) / 0.5));
   }
   
+  /* Cyber card - simplified */
   .cyber-card {
-    @apply cyber-border cyber-glow rounded-lg p-6 backdrop-blur-sm;
-    transition: var(--transition-cyber);
+    @apply bg-card/50 backdrop-blur-sm border border-border/50 rounded-lg p-6;
+    transition: all 0.3s ease;
   }
   
   .cyber-card:hover {
-    border-color: hsl(var(--primary));
-    transform: translateY(-4px);
+    @apply border-primary/20;
+    transform: translateY(-2px);
   }
   
   /* Pulse Animation */

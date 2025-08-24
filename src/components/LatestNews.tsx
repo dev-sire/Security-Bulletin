@@ -58,7 +58,7 @@ const LatestNews = () => {
           </p>
         </div>
         
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+        <div className="grid grid-cols-1 gap-6 mb-12 max-w-4xl mx-auto">
           {news.map((article, index) => {
             const IconComponent = article.icon;
             return (
@@ -118,9 +118,11 @@ const LatestNews = () => {
         
         {/* View All CTA */}
         <div className="text-center">
-          <Button variant="outline" size="lg" className="group">
-            View All Publications
-            <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+          <Button variant="outline" size="lg" className="group" asChild>
+            <a href="/archive">
+              View All Publications
+              <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            </a>
           </Button>
         </div>
       </div>

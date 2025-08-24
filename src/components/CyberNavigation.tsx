@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Shield, Menu, X, Search } from "lucide-react";
+import { Shield, Menu, X } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const CyberNavigation = () => {
@@ -40,15 +40,6 @@ const CyberNavigation = () => {
             ))}
           </div>
           
-          {/* Actions - Desktop */}
-          <div className="hidden md:flex items-center gap-4">
-            <Button variant="ghost" size="sm">
-              <Search className="w-4 h-4" />
-            </Button>
-            <Button variant="outline" size="sm">
-              Subscribe
-            </Button>
-          </div>
           
           {/* Mobile Menu Button */}
           <Button
@@ -75,15 +66,6 @@ const CyberNavigation = () => {
                   {item.name}
                 </a>
               ))}
-              <div className="flex items-center gap-2 pt-4 border-t border-border">
-                <Button variant="ghost" size="sm" className="flex-1">
-                  <Search className="w-4 h-4 mr-2" />
-                  Search
-                </Button>
-                <Button variant="outline" size="sm" className="flex-1">
-                  Subscribe
-                </Button>
-              </div>
             </div>
           </div>
         )}
