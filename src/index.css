@@ -118,6 +118,10 @@
     background-size: 100px 100px, 150px 150px;
     animation: binary-float 15s linear infinite;
   }
+
+  .text-glow {
+    text-shadow: 0 0 15px rgba(0, 200, 255, 0.6);
+  }
   
   /* Sophisticated card styling */
   .cyber-card {
@@ -229,4 +233,34 @@
   ::-webkit-scrollbar-thumb:hover {
     background: hsl(var(--primary));
   }
+}
+@layer utilities {
+  @keyframes spin-slow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 60s linear infinite;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+.animate-marquee {
+  display: inline-block;
+  animation: marquee 20s linear infinite;
+}
+
+@keyframes text-glow {
+  0%, 100% { text-shadow: 0 0 10px #00bfff, 0 0 20px #00bfff, 0 0 30px #00bfff; }
+  50% { text-shadow: 0 0 20px #00ffff, 0 0 40px #00ffff, 0 0 60px #00ffff; }
+}
+
+.animate-text-glow {
+  animation: text-glow 3s ease-in-out infinite alternate;
+}
+
 }
