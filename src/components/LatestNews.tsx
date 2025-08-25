@@ -1,129 +1,142 @@
-import { Calendar, Clock, ArrowRight, TrendingUp, Shield, Zap } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-
-const news = [
-  {
-    id: 1,
-    title: "New Zero-Day Vulnerability Discovered in Enterprise Firewalls",
-    excerpt: "Critical security flaw affects over 50,000 enterprise installations worldwide. Our researchers provide immediate mitigation strategies.",
-    category: "Threat Intelligence",
-    readTime: "8 min read",
-    publishDate: "2024-01-20",
-    trending: true,
-    icon: Shield
-  },
-  {
-    id: 2,
-    title: "AI-Powered Ransomware: The Next Generation of Cyber Threats",
-    excerpt: "Machine learning algorithms are being weaponized by cybercriminals. Exclusive analysis of emerging attack patterns.",
-    category: "Research Analysis",
-    readTime: "12 min read", 
-    publishDate: "2024-01-18",
-    trending: false,
-    icon: Zap
-  },
-  {
-    id: 3,
-    title: "Quantum Computing's Impact on Current Encryption Standards",
-    excerpt: "Interview with Dr. Sarah Chen on quantum-resistant cryptography and the future of data protection in the post-quantum era.",
-    category: "Expert Interview",
-    readTime: "15 min read",
-    publishDate: "2024-01-15",
-    trending: true,
-    icon: TrendingUp
-  },
-  {
-    id: 4,
-    title: "Supply Chain Security: Lessons from Recent Breaches",
-    excerpt: "Comprehensive analysis of supply chain vulnerabilities and best practices for securing vendor relationships.",
-    category: "Industry Report",
-    readTime: "10 min read",
-    publishDate: "2024-01-12",
-    trending: false,
-    icon: Shield
-  }
-];
+import { ArrowRight, Calendar, Clock, TrendingUp, Shield, Bug, Zap, Database } from "lucide-react";
 
 const LatestNews = () => {
+  const news = [
+    {
+      id: 1,
+      title: "Advanced Persistent Threat Analysis: Q4 2024 Report",
+      excerpt: "Comprehensive analysis of sophisticated attack vectors targeting enterprise infrastructure with machine learning detection patterns.",
+      category: "Threat Intelligence",
+      readTime: "12 min read",
+      publishDate: "2025-01-23",
+      trending: true,
+      icon: Shield,
+    },
+    {
+      id: 2,
+      title: "Zero-Day Vulnerability Research: Supply Chain Attacks",
+      excerpt: "Deep dive into recently discovered supply chain vulnerabilities affecting Fortune 500 companies and mitigation strategies.",
+      category: "Vulnerability Research",
+      readTime: "18 min read",
+      publishDate: "2025-01-21",
+      trending: true,
+      icon: Bug,
+    },
+    {
+      id: 3,
+      title: "Next-Gen Encryption Protocols: Post-Quantum Cryptography",
+      excerpt: "Exploring quantum-resistant encryption algorithms and their implementation in modern cybersecurity frameworks.",
+      category: "Cryptography",
+      readTime: "15 min read",
+      publishDate: "2025-01-19",
+      trending: false,
+      icon: Zap,
+    },
+    {
+      id: 4,
+      title: "AI-Powered Security Operations: Machine Learning in SOC",
+      excerpt: "Revolutionary approaches to security operations using artificial intelligence and automated threat response systems.",
+      category: "AI Security",
+      readTime: "20 min read", 
+      publishDate: "2025-01-17",
+      trending: false,
+      icon: Database,
+    },
+  ];
+
   return (
-    <section id="latest-intelligence" className="py-20 bg-card/30">
-      <div className="container mx-auto px-4">
+    <section className="py-20 bg-background relative overflow-hidden">
+      {/* Background Effects */}
+      <div className="absolute inset-0 binary-pattern opacity-30"></div>
+      
+      <div className="container mx-auto px-4 relative z-10">
+        {/* Section Header */}
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            Latest <span className="neon-text text-primary">Intelligence</span>
+          <div className="inline-flex items-center gap-2 mb-6">
+            <div className="w-2 h-2 bg-electric-blue rounded-full animate-electric-pulse"></div>
+            <span className="text-sm uppercase tracking-wider text-electric-blue font-mono">
+              Latest Intelligence
+            </span>
+            <div className="w-8 h-px bg-gradient-to-r from-electric-blue to-transparent"></div>
+          </div>
+          
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-black text-cyber-white mb-6">
+            RECENT <span className="electric-title">PUBLICATIONS</span>
           </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Stay ahead of emerging threats with our latest cybersecurity research, 
-            expert analysis, and industry insights
+          
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto font-mono">
+            Stay ahead of emerging threats with our cutting-edge research and expert analysis
           </p>
         </div>
-        
-        <div className="grid grid-cols-1 gap-6 mb-12 max-w-4xl mx-auto">
+
+        {/* Single Row Layout for Publications */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
           {news.map((article, index) => {
             const IconComponent = article.icon;
             return (
               <article 
-                key={article.id}
-                className="cyber-card group cursor-pointer animate-fade-in-up"
+                key={article.id} 
+                className="cyber-card p-6 h-full flex flex-col group animate-fade-in-up"
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
-                <div className="flex items-start gap-4">
-                  <div className="flex-shrink-0">
-                    <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                      <IconComponent className="w-6 h-6 text-primary" />
-                    </div>
+                {/* Header */}
+                <div className="flex items-start justify-between mb-4">
+                  <div className="p-3 bg-electric-blue/10 rounded-lg group-hover:bg-electric-blue/20 transition-colors">
+                    <IconComponent className="w-6 h-6 text-electric-blue" />
                   </div>
-                  
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2 mb-2">
-                      <span className="text-xs text-primary uppercase tracking-wider font-medium bg-primary/10 px-2 py-1 rounded">
-                        {article.category}
-                      </span>
-                      {article.trending && (
-                        <span className="flex items-center gap-1 text-xs text-accent font-medium">
-                          <TrendingUp className="w-3 h-3" />
-                          Trending
-                        </span>
-                      )}
+                  {article.trending && (
+                    <div className="flex items-center gap-1 text-xs text-electric-blue font-mono">
+                      <TrendingUp className="w-3 h-3" />
+                      <span>TRENDING</span>
                     </div>
-                    
-                    <h3 className="text-xl font-bold text-foreground mb-3 group-hover:text-primary transition-colors line-clamp-2">
-                      {article.title}
-                    </h3>
-                    
-                    <p className="text-muted-foreground mb-4 line-clamp-3">
-                      {article.excerpt}
-                    </p>
-                    
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-4 text-sm text-muted-foreground">
-                        <div className="flex items-center gap-1">
-                          <Calendar className="w-4 h-4" />
-                          <span>{new Date(article.publishDate).toLocaleDateString()}</span>
-                        </div>
-                        <div className="flex items-center gap-1">
-                          <Clock className="w-4 h-4" />
-                          <span>{article.readTime}</span>
-                        </div>
-                      </div>
-                      
-                      <ArrowRight className="w-5 h-5 text-primary group-hover:translate-x-1 transition-transform" />
-                    </div>
+                  )}
+                </div>
+
+                {/* Category */}
+                <div className="text-xs text-electric-blue font-mono uppercase tracking-wider mb-3">
+                  {article.category}
+                </div>
+
+                {/* Title */}
+                <h3 className="text-lg font-bold text-cyber-white mb-3 group-hover:text-electric-blue transition-colors leading-tight">
+                  {article.title}
+                </h3>
+
+                {/* Excerpt */}
+                <p className="text-sm text-muted-foreground mb-4 flex-1 line-clamp-3">
+                  {article.excerpt}
+                </p>
+
+                {/* Footer */}
+                <div className="flex items-center justify-between text-xs text-muted-foreground font-mono mt-auto pt-4 border-t border-border">
+                  <div className="flex items-center gap-1">
+                    <Calendar className="w-3 h-3" />
+                    <span>{new Date(article.publishDate).toLocaleDateString()}</span>
+                  </div>
+                  <div className="flex items-center gap-1">
+                    <Clock className="w-3 h-3" />
+                    <span>{article.readTime}</span>
                   </div>
                 </div>
               </article>
             );
           })}
         </div>
-        
-        {/* View All CTA */}
+
+        {/* View All Button */}
         <div className="text-center">
-          <Button variant="outline" size="lg" className="group" asChild>
-            <a href="/archive">
+          <Link to="/archive">
+            <Button 
+              size="lg"
+              className="group bg-transparent border-2 border-electric-blue text-electric-blue hover:bg-electric-blue hover:text-deep-black px-8 py-4 transition-all duration-300 hover:scale-105"
+            >
+              <Database className="mr-3 w-5 h-5" />
               View All Publications
-              <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </a>
-          </Button>
+              <ArrowRight className="ml-3 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            </Button>
+          </Link>
         </div>
       </div>
     </section>

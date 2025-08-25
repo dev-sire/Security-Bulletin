@@ -1,1 +1,1 @@
-### Coming Soon!
+### CyberTrend Bulletin, Launching Soon!

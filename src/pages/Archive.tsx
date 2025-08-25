@@ -145,7 +145,7 @@ const Archive = () => {
                   variant={selectedCategory === category ? "default" : "outline"}
                   size="sm"
                   onClick={() => setSelectedCategory(category)}
-                  className="text-xs"
+                  className="text-xs p-2"
                 >
                   {category}
                 </Button>
@@ -162,36 +162,45 @@ const Archive = () => {
             {filteredPublications.map((publication, index) => (
               <article
                 key={publication.id}
-                className={`cyber-card group cursor-pointer animate-fade-in-up ${
-                  publication.featured ? 'ring-2 ring-primary/20' : ''
+                className={`cyber-card p-6 group cursor-pointer animate-fade-in-up h-full flex flex-col justify-between ${
+                  publication.featured ? "ring-2 ring-primary/20" : ""
                 }`}
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
-                <div className="flex items-start justify-between mb-4">
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs text-primary uppercase tracking-wider font-medium bg-primary/10 px-2 py-1 rounded">
-                      {publication.category}
-                    </span>
-                    {publication.featured && (
-                      <span className="text-xs bg-accent/10 text-accent px-2 py-1 rounded font-medium">
-                        Featured
+                <div>
+                  {/* Header Row */}
+                  <div className="flex items-start justify-between mb-3">
+                    <div className="flex items-center gap-2">
+                      <span className="text-xs text-primary uppercase tracking-wider font-medium bg-primary/10 px-2 py-1 rounded">
+                        {publication.category}
                       </span>
-                    )}
+                      {publication.featured && (
+                        <span className="text-xs bg-accent/10 text-accent px-2 py-1 rounded font-medium">
+                          Featured
+                        </span>
+                      )}
+                    </div>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="opacity-0 group-hover:opacity-100 transition-opacity"
+                    >
+                      <Download className="w-4 h-4" />
+                    </Button>
                   </div>
-                  <Button variant="ghost" size="sm" className="opacity-0 group-hover:opacity-100 transition-opacity">
-                    <Download className="w-4 h-4" />
-                  </Button>
+
+                  {/* Title + Excerpt */}
+                  <h2 className="text-lg md:text-xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors line-clamp-2">
+                    {publication.title}
+                  </h2>
+
+                  <p className="text-sm text-muted-foreground mb-4 line-clamp-3">
+                    {publication.excerpt}
+                  </p>
                 </div>
-                
-                <h2 className="text-xl font-bold text-foreground mb-3 group-hover:text-primary transition-colors line-clamp-2">
-                  {publication.title}
-                </h2>
-                
-                <p className="text-muted-foreground mb-4 line-clamp-3">
-                  {publication.excerpt}
-                </p>
-                
-                <div className="flex items-center justify-between">
+
+                {/* Footer Metadata */}
+                <div className="flex items-center justify-between mt-auto pt-4 border-t border-border/50">
                   <div className="flex items-center gap-4 text-sm text-muted-foreground">
                     <div className="flex items-center gap-1">
                       <Calendar className="w-4 h-4" />
@@ -206,7 +215,6 @@ const Archive = () => {
                       <span>{publication.downloads.toLocaleString()}</span>
                     </div>
                   </div>
-                  
                   <ArrowRight className="w-5 h-5 text-primary group-hover:translate-x-1 transition-transform" />
                 </div>
               </article>

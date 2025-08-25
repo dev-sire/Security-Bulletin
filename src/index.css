@@ -2,90 +2,102 @@
 @tailwind components;
 @tailwind utilities;
 
-/* CyberTrend Bulletin Design System - Cyber Security Theme */
+/* CyberTrend Bulletin Design System - Sophisticated Cyber Theme */
 
 @layer base {
   :root {
-    /* Cyber Dark Theme */
-    --background: 0 0% 3%;
-    --foreground: 180 100% 90%;
+    /* Deep Dark Theme matching poster */
+    --background: 0 0% 2%;
+    --foreground: 0 0% 98%;
 
-    --card: 0 0% 8%;
-    --card-foreground: 180 100% 90%;
+    --card: 0 0% 6%;
+    --card-foreground: 0 0% 98%;
 
-    --popover: 0 0% 8%;
-    --popover-foreground: 180 100% 90%;
+    --popover: 0 0% 6%;
+    --popover-foreground: 0 0% 98%;
 
-    /* Cyber Primary - Cyan/Turquoise */
-    --primary: 180 100% 50%;
-    --primary-foreground: 0 0% 3%;
+    /* Electric Blue Primary - matching poster highlights */
+    --primary: 210 100% 56%;
+    --primary-foreground: 0 0% 98%;
 
-    /* Cyber Secondary - Dark with cyan tint */
-    --secondary: 180 20% 15%;
-    --secondary-foreground: 180 100% 90%;
+    /* Dark Secondary */
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 0 0% 98%;
 
-    --muted: 180 10% 12%;
-    --muted-foreground: 180 30% 60%;
+    --muted: 0 0% 8%;
+    --muted-foreground: 0 0% 65%;
 
-    /* Cyber Accent - Bright cyan */
-    --accent: 180 100% 60%;
-    --accent-foreground: 0 0% 3%;
+    /* Electric Blue Accent */
+    --accent: 210 100% 64%;
+    --accent-foreground: 0 0% 98%;
 
-    --destructive: 0 100% 50%;
+    --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 180 30% 20%;
-    --input: 180 20% 15%;
-    --ring: 180 100% 50%;
+    --border: 210 20% 15%;
+    --input: 0 0% 8%;
+    --ring: 210 100% 56%;
 
-    --radius: 0.75rem;
+    --radius: 0.5rem;
     
     /* Custom Cyber Variables */
-    --cyber-green: 120 100% 50%;
-    --cyber-green-dark: 120 100% 25%;
-    --cyber-blue: 200 100% 60%;
-    --neon-glow: 180 100% 50%;
+    --electric-blue: 210 100% 56%;
+    --electric-blue-bright: 210 100% 64%;
+    --cyber-green: 120 100% 35%;
+    --cyber-white: 0 0% 98%;
+    --deep-black: 0 0% 2%;
     
     /* Gradients */
-    --gradient-cyber: linear-gradient(135deg, hsl(var(--background)), hsl(var(--cyber-green-dark) / 0.3));
-    --gradient-neon: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--cyber-blue)));
-    --gradient-hero: linear-gradient(135deg, hsl(var(--background)), hsl(var(--primary) / 0.1));
+    --gradient-hero: radial-gradient(ellipse at center, hsl(var(--electric-blue) / 0.1) 0%, hsl(var(--deep-black)) 70%);
+    --gradient-card: linear-gradient(145deg, hsl(var(--card)), hsl(var(--secondary)));
+    --gradient-border: linear-gradient(90deg, transparent, hsl(var(--electric-blue) / 0.3), transparent);
     
-    /* Shadows & Glows */
-    --shadow-cyber: 0 0 20px hsl(var(--primary) / 0.3);
-    --shadow-neon: 0 0 30px hsl(var(--neon-glow) / 0.5);
-    --shadow-dark: 0 10px 30px hsl(0 0% 0% / 0.5);
+    /* Shadows & Effects */
+    --shadow-electric: 0 0 20px hsl(var(--electric-blue) / 0.2);
+    --shadow-deep: 0 10px 25px hsl(0 0% 0% / 0.5);
+    --glow-electric: 0 0 15px hsl(var(--electric-blue) / 0.4);
     
     /* Animations */
-    --transition-cyber: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    --pulse-duration: 2s;
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-glow: box-shadow 0.3s ease, transform 0.3s ease;
   }
 }
 
 @layer components {
-  /* Cyber Glow Effects */
-  .cyber-glow {
-    box-shadow: var(--shadow-cyber);
-    transition: var(--transition-cyber);
+  /* Digital Rain Effect */
+  .digital-rain {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
   }
   
-  .cyber-glow:hover {
-    box-shadow: var(--shadow-neon);
-    transform: translateY(-2px);
+  .digital-rain::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: 0;
+    width: 100%;
+    height: 200%;
+    background-image: 
+      linear-gradient(90deg, transparent 98%, hsl(var(--cyber-green) / 0.8) 100%),
+      linear-gradient(90deg, transparent 78%, hsl(var(--electric-blue) / 0.6) 80%, transparent 82%),
+      linear-gradient(90deg, transparent 88%, hsl(var(--cyber-green) / 0.4) 90%, transparent 92%);
+    background-size: 30px 100%, 50px 100%, 70px 100%;
+    animation: digital-rain 20s linear infinite;
   }
   
-  /* Neon text effect - simplified */
-  .neon-text {
-    color: hsl(var(--primary));
-  }
-  
-  .matrix-bg {
-    background: var(--gradient-cyber);
+  /* Hero background with sophisticated effects */
+  .hero-bg {
+    background: var(--gradient-hero);
     position: relative;
     overflow: hidden;
   }
   
-  .matrix-bg::before {
+  .hero-bg::before {
     content: '';
     position: absolute;
     top: 0;
@@ -93,49 +105,92 @@
     right: 0;
     bottom: 0;
     background-image: 
-      radial-gradient(circle at 25% 25%, hsl(var(--cyber-green) / 0.1) 0%, transparent 50%),
-      radial-gradient(circle at 75% 75%, hsl(var(--primary) / 0.1) 0%, transparent 50%);
-    animation: matrix-pulse var(--pulse-duration) ease-in-out infinite alternate;
+      radial-gradient(circle at 20% 30%, hsl(var(--electric-blue) / 0.05) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, hsl(var(--cyber-green) / 0.03) 0%, transparent 50%);
+    animation: pulse-glow 4s ease-in-out infinite alternate;
   }
   
-  .cyber-border {
-    border: 1px solid hsl(var(--border));
-    background: linear-gradient(135deg, hsl(var(--card)), hsl(var(--secondary) / 0.5));
+  /* Binary pattern background */
+  .binary-pattern {
+    background-image: 
+      radial-gradient(circle at 25% 25%, hsl(var(--electric-blue) / 0.02) 0%, transparent 50%),
+      radial-gradient(circle at 75% 75%, hsl(var(--electric-blue) / 0.02) 0%, transparent 50%);
+    background-size: 100px 100px, 150px 150px;
+    animation: binary-float 15s linear infinite;
   }
   
-  /* Cyber card - simplified */
+  /* Sophisticated card styling */
   .cyber-card {
-    @apply bg-card/50 backdrop-blur-sm border border-border/50 rounded-lg p-6;
-    transition: all 0.3s ease;
+    background: var(--gradient-card);
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius);
+    transition: var(--transition-glow);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .cyber-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: var(--gradient-border);
+    transition: left 0.5s ease;
   }
   
   .cyber-card:hover {
-    @apply border-primary/20;
+    box-shadow: var(--glow-electric);
     transform: translateY(-2px);
+    border-color: hsl(var(--electric-blue) / 0.5);
   }
   
-  /* Pulse Animation */
-  .pulse-cyber {
-    animation: pulse-cyber var(--pulse-duration) ease-in-out infinite;
+  .cyber-card:hover::before {
+    left: 100%;
   }
   
-  /* Matrix Rain Effect */
-  .matrix-rain {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    opacity: 0.3;
+  /* Electric glow text */
+  .electric-text {
+    color: hsl(var(--cyber-white));
+    text-shadow: 0 0 10px hsl(var(--electric-blue) / 0.5);
   }
   
-  /* Grid Pattern Background */
-  .bg-grid-pattern {
+  .electric-title {
+    background: linear-gradient(45deg, hsl(var(--cyber-white)), hsl(var(--electric-blue)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  /* Holographic effect */
+  .holographic {
+    background: linear-gradient(45deg, 
+      hsl(var(--cyber-white)), 
+      hsl(var(--electric-blue)), 
+      hsl(var(--cyber-white)), 
+      hsl(var(--electric-blue-bright))
+    );
+    background-size: 400% 400%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: holographic-shimmer 3s ease-in-out infinite;
+  }
+  
+  /* Terminal typing effect */
+  .terminal-cursor::after {
+    content: '|';
+    color: hsl(var(--electric-blue));
+    animation: terminal-blink 1s step-end infinite;
+  }
+  
+  /* Grid lines */
+  .grid-lines {
     background-image: 
-      linear-gradient(rgba(180, 255, 255, 0.1) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(180, 255, 255, 0.1) 1px, transparent 1px);
-    background-size: 40px 40px;
+      linear-gradient(hsl(var(--electric-blue) / 0.1) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--electric-blue) / 0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
   }
 }
 
@@ -146,7 +201,15 @@
 
   body {
     @apply bg-background text-foreground;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+    font-variant-ligatures: common-ligatures;
+  }
+  
+  /* Futuristic headings */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Orbitron', 'Exo 2', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.02em;
   }
   
   /* Custom Scrollbar */
