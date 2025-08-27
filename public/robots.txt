@@ -1,14 +1,33 @@
-User-agent: Googlebot
-Allow: /
+# This is the robots.txt file for the "Security-Bulletin" website.
+# It guides web crawlers to improve site indexing and crawl efficiency.
 
-User-agent: Bingbot
-Allow: /
-
-User-agent: Twitterbot
-Allow: /
-
-User-agent: facebookexternalhit
-Allow: /
-
+# Apply these rules to all web crawlers.
 User-agent: *
+
+# Disallow files and directories that contain source code, dependencies, or configuration.
+Disallow: /components/
+Disallow: /src/
+Disallow: /dist/ # Assumed build directory
+Disallow: /lib/
+Disallow: /hooks/
+
+# Disallow specific files and folders containing dependencies or private information.
+Disallow: /bun.lockb
+Disallow: /package.json
+Disallow: /package-lock.json
+Disallow: /tsconfig.json
+Disallow: /eslint.config.js
+Disallow: /postcss.config.js
+Disallow: /tailwind.config.ts
+
+# Disallow common public folders that might contain non-indexable content.
+Disallow: /public/
+Disallow: /assets/ # Static assets like images and logos
+
+# The site's main pages (Index.tsx, Archive.tsx) are handled by the single-page application router,
+# so the root-level "Allow: /" rule is sufficient to permit crawling of all public URLs.
 Allow: /
+
+# Specify the location of the XML sitemap.
+# You will need to replace the URL with your actual domain.
+Sitemap: https://cybertrend-bulletin.netlify.app/sitemap.xml

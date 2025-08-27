@@ -47,7 +47,7 @@ const LatestNews = () => {
   ];
 
   return (
-    <section className="py-20 bg-background relative overflow-hidden">
+    <section id="research" className="py-20 bg-background relative overflow-hidden">
       {/* Background Effects */}
       <div className="absolute inset-0 binary-pattern opacity-30"></div>
       

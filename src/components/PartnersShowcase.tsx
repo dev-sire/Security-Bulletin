@@ -28,7 +28,7 @@ const PartnersShowcase = () => {
   ];
 
   return (
-    <section className="py-20 bg-card/30 relative overflow-hidden">
+    <section id="partners" className="py-20 bg-card/30 relative overflow-hidden">
       {/* Background Effects */}
       <div className="absolute inset-0 grid-lines opacity-20"></div>
       
@@ -102,7 +102,7 @@ const PartnersShowcase = () => {
             className="group bg-transparent border-2 border-electric-blue text-electric-blue hover:bg-electric-blue hover:text-deep-black px-8 py-4 transition-all duration-300 hover:scale-105"
           >
             <Shield className="mr-3 w-5 h-5" />
-            Partnership Inquiry
+            Contact Us
             <div className="ml-3 w-5 h-5 border border-electric-blue rounded-full group-hover:bg-deep-black transition-colors"></div>
           </Button>
         </div>

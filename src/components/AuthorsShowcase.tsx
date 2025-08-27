@@ -54,7 +54,7 @@ const AuthorsShowcase = () => {
   ];
 
   return (
-    <section className="py-20 bg-background relative overflow-hidden">
+    <section id="authors" className="py-20 bg-background relative overflow-hidden">
       {/* Background Effects */}
       <div className="absolute inset-0 hero-bg opacity-50"></div>
       
